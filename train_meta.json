@@ -1,0 +1,48 @@
+{
+  "task": "alang_intent_v1",
+  "model": "Qwen/Qwen3-0.6B (local copy: models/Qwen3-0.6B)",
+  "train": "data/intent/alang_intent_train__v1.jsonl (in A-Lang repo)",
+  "dev": "data/intent/alang_intent_dev__v1.jsonl (in A-Lang repo)",
+  "epochs_run": 3,
+  "epochs_cap": 3,
+  "lr": 0.0002,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "batch": 4,
+  "grad_accum": 16,
+  "max_len": 256,
+  "train_size": 1245,
+  "steps_per_epoch": 312,
+  "dropped_too_long": 0,
+  "seed": 20261201,
+  "best_epoch": 1,
+  "best_dev_acc": 0.9732,
+  "seconds": 1838.9,
+  "seconds_active": 1674.3,
+  "step_seconds_max": 14.9,
+  "device": "xpu",
+  "device_note": "auto→xpu（Intel(R) Arc(TM) 130T GPU (16GB) 可用）",
+  "peak_xpu_mb": 5756.0,
+  "dtype": "bfloat16",
+  "torch": "2.9.1+xpu",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.1574,
+      "dev_acc": 0.9732
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0008,
+      "dev_acc": 0.9732
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0,
+      "dev_acc": 0.9732
+    }
+  ],
+  "truncated": false,
+  "max_steps": 0,
+  "note": "dev_acc 是训练集外的 dev 集，不等于测试集；测试由 evaluate_intent.py 产出"
+}
